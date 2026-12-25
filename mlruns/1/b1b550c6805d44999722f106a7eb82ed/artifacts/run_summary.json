@@ -1,0 +1,114 @@
+{
+  "dataset": "UCI Online Retail historical transactions",
+  "sales_rows_after_cleaning": 4571,
+  "products_in_model": [
+    {
+      "product_id": "23843",
+      "product_name": "PAPER CRAFT , LITTLE BIRDIE",
+      "total_units": 80995.0
+    },
+    {
+      "product_id": "23166",
+      "product_name": "MEDIUM CERAMIC TOP STORAGE JAR",
+      "total_units": 78033.0
+    },
+    {
+      "product_id": "22197",
+      "product_name": "POPCORN HOLDER",
+      "total_units": 56921.0
+    },
+    {
+      "product_id": "84077",
+      "product_name": "WORLD WAR 2 GLIDERS ASSTD DESIGNS",
+      "total_units": 55047.0
+    },
+    {
+      "product_id": "85099B",
+      "product_name": "JUMBO BAG RED RETROSPOT",
+      "total_units": 48474.0
+    },
+    {
+      "product_id": "85123A",
+      "product_name": "CREAM HANGING HEART T-LIGHT HOLDER",
+      "total_units": 37660.0
+    },
+    {
+      "product_id": "84879",
+      "product_name": "ASSORTED COLOUR BIRD ORNAMENT",
+      "total_units": 36461.0
+    },
+    {
+      "product_id": "21212",
+      "product_name": "PACK OF 72 RETROSPOT CAKE CASES",
+      "total_units": 36419.0
+    },
+    {
+      "product_id": "23084",
+      "product_name": "RABBIT NIGHT LIGHT",
+      "total_units": 30788.0
+    },
+    {
+      "product_id": "22492",
+      "product_name": "MINI PAINT SET VINTAGE",
+      "total_units": 26633.0
+    },
+    {
+      "product_id": "22616",
+      "product_name": "PACK OF 12 LONDON TISSUES",
+      "total_units": 26135.0
+    },
+    {
+      "product_id": "21977",
+      "product_name": "PACK OF 60 PINK PAISLEY CAKE CASES",
+      "total_units": 24854.0
+    },
+    {
+      "product_id": "22178",
+      "product_name": "VICTORIAN GLASS HANGING T-LIGHT",
+      "total_units": 24304.0
+    },
+    {
+      "product_id": "15036",
+      "product_name": "ASSORTED COLOURS SILK FAN",
+      "total_units": 23826.0
+    },
+    {
+      "product_id": "17003",
+      "product_name": "BROCADE RING PURSE",
+      "total_units": 23056.0
+    },
+    {
+      "product_id": "21915",
+      "product_name": "RED  HARMONICA IN BOX",
+      "total_units": 21933.0
+    },
+    {
+      "product_id": "22386",
+      "product_name": "JUMBO BAG PINK POLKADOT",
+      "total_units": 21465.0
+    },
+    {
+      "product_id": "23203",
+      "product_name": "JUMBO BAG VINTAGE DOILY",
+      "total_units": 20503.0
+    },
+    {
+      "product_id": "20725",
+      "product_name": "LUNCH BAG RED RETROSPOT",
+      "total_units": 19553.0
+    },
+    {
+      "product_id": "22086",
+      "product_name": "PAPER CHAIN KIT 50'S CHRISTMAS",
+      "total_units": 19355.0
+    }
+  ],
+  "train_windows": 4540,
+  "validation_windows": 1000,
+  "test_windows": 1020,
+  "forecast_errors": {
+    "mae_units_per_day": 108.69598388671875,
+    "wape": 0.7881559729576111,
+    "baseline_wape": 0.9079266786575317
+  }
+}
