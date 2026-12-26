@@ -28,3 +28,6 @@ desktop.ini
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+
+# Local MLflow database backup
+mlflow_backup.db

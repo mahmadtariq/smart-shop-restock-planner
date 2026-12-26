@@ -1,5 +1,6 @@
-from __future__ import annotations
 
+from __future__ import annotations
+import sqlite3
 import json
 import os
 from datetime import timedelta
@@ -15,12 +16,77 @@ import streamlit as st
 import torch
 from mlflow.tracking import MlflowClient
 
-
 PROJECT_DIR = Path(__file__).resolve().parent
 DB_PATH = PROJECT_DIR / "mlflow.db"
-TRACKING_URI = os.getenv("MLFLOW_TRACKING_URI", f"sqlite:///{DB_PATH.as_posix()}")
+TRACKING_URI = os.getenv(
+    "MLFLOW_TRACKING_URI",
+    f"sqlite:///{DB_PATH.as_posix()}"
+)
 EXPERIMENT_NAME = "smart-shop-restock-planner"
+
+
+def repair_mlflow_artifact_paths():
+    """Make stored MLflow artifact paths portable across operating systems."""
+    if not DB_PATH.exists():
+        return
+
+    def make_local_uri(old_uri):
+        if not old_uri:
+            return old_uri
+
+        normalized = old_uri.replace("\\", "/")
+        marker = "/mlruns/"
+
+        if marker not in normalized:
+            return old_uri
+
+        relative_path = normalized.split(marker, 1)[1]
+        local_path = PROJECT_DIR / "mlruns" / Path(relative_path)
+
+        return local_path.resolve().as_uri()
+
+    with sqlite3.connect(DB_PATH) as connection:
+        connection.execute(
+            "UPDATE experiments SET artifact_location = ? "
+            "WHERE artifact_location LIKE ?",
+            ("file:" + str((PROJECT_DIR / "mlruns" / "0").resolve()).replace("\\", "/"),
+             "%/mlruns/0")
+        )
+
+        rows = connection.execute(
+            "SELECT experiment_id, artifact_location FROM experiments"
+        ).fetchall()
+
+        for experiment_id, old_uri in rows:
+            new_uri = make_local_uri(old_uri)
+            if new_uri != old_uri:
+                connection.execute(
+                    "UPDATE experiments SET artifact_location = ? "
+                    "WHERE experiment_id = ?",
+                    (new_uri, experiment_id)
+                )
+
+        for table, column in [
+            ("runs", "artifact_uri"),
+            ("logged_models", "artifact_location"),
+        ]:
+            rows = connection.execute(
+                f"SELECT rowid, {column} FROM {table}"
+            ).fetchall()
+
+            for row_id, old_uri in rows:
+                new_uri = make_local_uri(old_uri)
+                if new_uri != old_uri:
+                    connection.execute(
+                        f"UPDATE {table} SET {column} = ? WHERE rowid = ?",
+                        (new_uri, row_id)
+                    )
+
+        connection.commit()
+
+
 mlflow.set_tracking_uri(TRACKING_URI)
+repair_mlflow_artifact_paths()
 
 st.set_page_config(page_title="Smart Shop Restock Planner", page_icon="📦", layout="wide")
 st.markdown(

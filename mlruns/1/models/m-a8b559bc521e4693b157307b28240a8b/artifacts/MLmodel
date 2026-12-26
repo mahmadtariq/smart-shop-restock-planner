@@ -1,0 +1,34 @@
+artifact_path: file:///D:/PROJECT%20P4AI/pytorch-mlflow-streamlit-project-3/smart-shop-restock-planner/mlruns/1/models/m-a8b559bc521e4693b157307b28240a8b/artifacts
+flavors:
+  python_function:
+    config:
+      device: null
+    data: data
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.pytorch
+    pickle_module_name: mlflow.pytorch.pickle_module
+    python_version: 3.14.7
+  pytorch:
+    code: null
+    model_data: data
+    pytorch_version: 2.15.0+cpu
+is_signature_from_type_hint: false
+mlflow_version: 3.18.1
+model_id: m-a8b559bc521e4693b157307b28240a8b
+model_size_bytes: 109442
+model_uuid: m-a8b559bc521e4693b157307b28240a8b
+prompts: null
+run_id: 14a4377ebfa14aee82a48c784a1c0eed
+saved_input_example_info:
+  artifact_path: input_example.json
+  serving_input_path: serving_input_example.json
+  type: ndarray
+signature:
+  inputs: '[{"type": "tensor", "tensor-spec": {"dtype": "float32", "shape": [-1, 97]}}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "float32", "shape": [-1,
+    7]}}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-12-25 19:02:08.895417'
